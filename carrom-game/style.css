@@ -1,0 +1,251 @@
+:root {
+    --primary-bg: #1a1a2e;
+    --panel-bg: rgba(22, 33, 62, 0.85);
+    --text-primary: #ffffff;
+    --text-secondary: #e94560;
+    --btn-bg: #0f3460;
+    --btn-hover: #e94560;
+    --board-size: 800px;
+    --font-main: 'Outfit', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-main);
+}
+
+body {
+    background-color: var(--primary-bg);
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    background-image: radial-gradient(circle at center, #1a1a2e 0%, #000000 100%);
+}
+
+#game-container {
+    position: relative;
+    width: var(--board-size);
+    height: var(--board-size);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    border-radius: 15px;
+    overflow: hidden;
+    background-color: #3e2723; /* fallback for wood */
+}
+
+/* UI Overlay styling */
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Let clicks pass through to canvas when UI is invisible */
+    z-index: 10;
+}
+
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--panel-bg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    pointer-events: auto; /* Re-enable pointer events for active screens */
+    backdrop-filter: blur(10px);
+    transition: opacity 0.3s ease;
+}
+
+.screen.hidden {
+    opacity: 0;
+    pointer-events: none;
+    display: none; /* remove from flow */
+}
+
+.screen.active {
+    opacity: 1;
+    display: flex;
+}
+
+/* Typography */
+h1 {
+    font-size: 5rem;
+    font-weight: 700;
+    letter-spacing: 5px;
+    margin-bottom: 0px;
+    text-transform: uppercase;
+    background: linear-gradient(45deg, #fff, #aaa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+h2 {
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+    margin-bottom: 40px;
+    letter-spacing: 2px;
+}
+
+/* Buttons */
+.menu-options {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 300px;
+}
+
+.menu-btn {
+    padding: 15px 20px;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: white;
+    background-color: var(--btn-bg);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-bottom: 4px solid darken(var(--btn-bg), 20%);
+}
+
+.menu-btn:hover {
+    background-color: var(--btn-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(233, 69, 96, 0.4);
+}
+
+.menu-btn:active {
+    transform: translateY(2px);
+    border-bottom: 2px solid transparent;
+}
+
+.back-btn {
+    margin-top: 20px;
+    background-color: #555;
+    width: 150px;
+}
+
+/* HUD elements */
+.hud-overlay {
+    background: transparent;
+    pointer-events: none;
+    justify-content: space-between;
+    backdrop-filter: none;
+}
+
+.top-hud {
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.score-card {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    text-align: center;
+    min-width: 150px;
+}
+
+.player-name {
+    font-size: 0.9rem;
+    color: #ccc;
+    margin-bottom: 5px;
+}
+
+.score-points {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--text-secondary);
+}
+
+#turn-indicator {
+    background: var(--text-secondary);
+    color: white;
+    padding: 10px 30px;
+    border-radius: 20px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(233, 69, 96, 0.5);
+    animation: pulse 2s infinite;
+}
+
+.bottom-hud {
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+#game-message {
+    background: rgba(0, 0, 0, 0.7);
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    pointer-events: auto;
+}
+
+.hud-btn {
+    pointer-events: auto;
+    padding: 10px 20px;
+    background-color: var(--btn-bg);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.hud-btn:hover {
+    background-color: var(--btn-hover);
+}
+
+#gameCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    background-color: #ffdead; /* fallback color */
+}
+
+/* Animations */
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 4px 15px rgba(233, 69, 96, 0.4); }
+    50% { transform: scale(1.05); box-shadow: 0 4px 25px rgba(233, 69, 96, 0.8); }
+    100% { transform: scale(1); box-shadow: 0 4px 15px rgba(233, 69, 96, 0.4); }
+}
+
+@media (max-width: 850px) {
+    :root {
+        --board-size: 95vw;
+    }
+    h1 {
+        font-size: 3.5rem;
+    }
+    .score-card {
+        min-width: 100px;
+        padding: 5px 10px;
+    }
+    .score-points {
+        font-size: 1.5rem;
+    }
+    #turn-indicator {
+        font-size: 1rem;
+        padding: 5px 15px;
+    }
+}

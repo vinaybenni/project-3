@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrom Board Game</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <!-- UI Overlay Layer -->
+        <div id="ui-layer">
+            <!-- Start Screen -->
+            <div id="start-screen" class="screen active">
+                <h1>CARROM</h1>
+                <h2>World Championship</h2>
+                
+                <div class="menu-options">
+                    <button class="menu-btn" data-mode="1p">1 Player vs Computer</button>
+                    <button class="menu-btn" data-mode="2p">2 Players</button>
+                    <button class="menu-btn" data-mode="3p">3 Players</button>
+                    <button class="menu-btn" data-mode="4p">4 Players</button>
+                </div>
+            </div>
+
+            <!-- Difficulty Setup Screen (for 1P only) -->
+            <div id="difficulty-screen" class="screen hidden">
+                <h1>Select Difficulty</h1>
+                <div class="menu-options">
+                    <button class="menu-btn difficulty-btn" data-diff="easy">Easy</button>
+                    <button class="menu-btn difficulty-btn" data-diff="normal">Normal</button>
+                    <button class="menu-btn difficulty-btn" data-diff="hard">Hard</button>
+                    <button class="menu-btn difficulty-btn" data-diff="extreme">Extreme</button>
+                </div>
+                <button class="menu-btn back-btn" id="diff-back-btn">Back</button>
+            </div>
+
+            <!-- In-game HUD -->
+            <div id="hud-screen" class="screen hidden hud-overlay">
+                <div class="top-hud">
+                    <div class="score-card player1">
+                        <div class="player-name">Player 1 (White)</div>
+                        <div class="score-points">0</div>
+                    </div>
+                    <div id="turn-indicator">Player 1's Turn</div>
+                    <div class="score-card player2">
+                        <div class="player-name">Player 2 (Black)</div>
+                        <div class="score-points">0</div>
+                    </div>
+                </div>
+                
+                <div class="bottom-hud">
+                    <div id="game-message">Drag striker backward to aim and shoot!</div>
+                    <button id="end-turn-btn" class="hud-btn hidden">End Turn</button>
+                    <button id="restart-btn" class="hud-btn">Restart</button>
+                </div>
+            </div>
+
+            <!-- Game Over Screen -->
+            <div id="game-over-screen" class="screen hidden">
+                <h1 id="winner-text">Player 1 Wins!</h1>
+                <div class="final-scores" id="final-scores-list">
+                    <!-- Scores injected here -->
+                </div>
+                <button class="menu-btn" id="play-again-btn">Play Again</button>
+                <button class="menu-btn" id="main-menu-btn">Main Menu</button>
+            </div>
+        </div>
+
+        <!-- Canvas Layer -->
+        <canvas id="gameCanvas" width="800" height="800"></canvas>
+    </div>
+
+    <!-- Hidden image assets for canvas rendering -->
+    <div style="display:none;">
+        <img id="board-bg" src="assets/board.png" alt="Board Background">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
